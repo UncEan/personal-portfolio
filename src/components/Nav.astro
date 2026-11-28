@@ -1,0 +1,46 @@
+---
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__mark" href="/" aria-label="Sufian Sobri, home">sufian<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__list">
+        {links.map((l) => (
+          <li><a href={l.href} class="nav__link" aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(255 255 255 / 0.86);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav__mark { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; text-decoration: none; }
+  .nav__mark span { color: var(--c-accent-fill); -webkit-text-stroke: 0.5px var(--c-ink); }
+  .nav__list { display: flex; gap: clamp(0.25rem, 2vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
+  .nav__link {
+    position: relative; display: block; padding: var(--s-2) var(--s-2);
+    font-size: var(--fs-small); font-weight: 600; text-decoration: none; color: var(--c-ink-2);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .nav__link::after {
+    content: ''; position: absolute; left: var(--s-2); right: var(--s-2); bottom: 2px; height: 3px;
+    background: var(--c-accent-fill); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-med) var(--ease-out);
+  }
+  .nav__link:hover, .nav__link[aria-current='page'] { color: var(--c-ink); }
+  .nav__link:hover::after, .nav__link[aria-current='page']::after { transform: scaleX(1); }
+</style>

@@ -1,0 +1,93 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Chapter from '../../components/Chapter.astro';
+import Figure from '../../components/Figure.astro';
+import Takeaways from '../../components/Takeaways.astro';
+import { Image } from 'astro:assets';
+import home from '../../assets/work/mobile-ia/home.png';
+import accounts from '../../assets/work/mobile-ia/accounts.png';
+import dashboards from '../../assets/work/mobile-ia/product-dashboards.png';
+import search from '../../assets/work/mobile-ia/search.png';
+import coachmark from '../../assets/work/mobile-ia/coachmark.png';
+
+const chapters = [
+  { id: 'context', label: 'Context' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'decisions', label: 'Key decisions' },
+  { id: 'rollout', label: 'Introducing the change' },
+  { id: 'takeaways', label: 'Takeaways' },
+];
+const nav = [
+  ['Home', 'Where I am'],
+  ['Accounts', 'What I own'],
+  ['Discover', 'What I could get'],
+  ['Manage', 'My settings'],
+];
+---
+<CaseLayout slug="bimb-mobile-ia" chapters={chapters} description="Reorganising the BIMB Mobile app around what customers own and what they might need next, without losing what they already know.">
+  <Chapter id="context" label="Context" title="Every new product competes for the same small screen.">
+    <div class="prose" data-reveal>
+      <p>A bank app has to serve someone with one savings account and someone with savings, cards, investments and two financing plans. Over time, the existing app had collected unnecessary information, felt cluttered, and was held back by slow backend performance.</p>
+      <p><strong>The challenge:</strong> how do you make a comprehensive banking app easier to navigate, while supporting customers with very different products and needs?</p>
+    </div>
+  </Chapter>
+
+  <Chapter id="approach" label="Approach" title="Keep what people know. Reorganise around what they own.">
+    <div class="prose" data-reveal>
+      <p>Direction came from app store ratings and from user testing and validation. The principle was simple: keep the parts returning customers rely on, and reorganise everything else around the products each person actually holds and what they might need next.</p>
+    </div>
+    <ul class="nav4" data-reveal aria-label="New bottom navigation">
+      {nav.map(([t, d]) => (<li><strong>{t}</strong><span>{d}</span></li>))}
+    </ul>
+  </Chapter>
+
+  <Chapter id="decisions" label="Key decisions" title="Familiar on the surface, rebuilt underneath.">
+    <div class="pair" data-reveal>
+      <ol class="decisions">
+        <li><div><strong>Familiar Home, clearer order.</strong>Home keeps the structure returning users know: greeting, favourites, balance and actions, quick picks, recommendations, prayer times and help. The update shouldn’t feel like a different app.</div></li>
+        <li><div><strong>Everything you own in one place.</strong>Accounts groups current and savings, cards, investments and other holdings, each with a way into its own dashboard.</div></li>
+      </ol>
+      <div class="phones">
+        <figure><Image src={home} alt="Redesigned Home: favourites, spending balance, quick actions, quick and easy picks, recommendations and prayer time" widths={[375]} sizes="(min-width: 760px) 260px, 45vw" loading="lazy" /><figcaption>Home</figcaption></figure>
+        <figure><Image src={accounts} alt="Accounts screen grouping current and savings, cards, investments and other holdings" widths={[375]} sizes="(min-width: 760px) 260px, 45vw" loading="lazy" /><figcaption>Accounts</figcaption></figure>
+      </div>
+    </div>
+    <ol class="decisions" style="counter-reset: d 2" data-reveal>
+      <li><div><strong>Shaped by what you hold.</strong>Each product type gets its own dashboard, and the app adapts to the customer’s mix of products instead of showing everyone everything.</div></li>
+    </ol>
+    <Figure src={dashboards} alt="Four product dashboards: current and savings, cards, investment and financing" caption="Product dashboards for savings, cards, investments and financing." />
+    <ol class="decisions" style="counter-reset: d 3" data-reveal>
+      <li><div><strong>Find it by name.</strong>Discover gets search, with results grouped by category and a helpful empty state when nothing matches.</div></li>
+    </ol>
+    <Figure src={search} alt="Search in Discover: typing, grouped results, and a no-results state with a clear search button" caption="Search: typing, results by category, and the empty state." maxWidth={1000} />
+  </Chapter>
+
+  <Chapter id="rollout" label="Introducing the change" title="Don’t move the furniture without a guided tour.">
+    <div class="prose" data-reveal>
+      <p>Existing customers get a short, skippable tour that shows one new idea per step: favourites, spending balance, quick actions, recommendations, and finally the new navigation.</p>
+    </div>
+    <Figure src={coachmark} variant="wide" alt="Seven phone screens showing the five-step Home coachmark tour, from the introduction to the exit state" caption="The Home tour: an introduction, five steps, and the screen people land on afterwards." />
+  </Chapter>
+
+  <Chapter id="takeaways" label="Takeaways" title="What this project taught me.">
+    <Takeaways items={[
+      'Changing navigation is a trust exercise: keep the familiar, explain the new.',
+      'Personalisation is as much about what you leave out as what you show.',
+      'Loading and empty states are part of the information architecture, not an afterthought.',
+    ]} />
+  </Chapter>
+</CaseLayout>
+
+<style>
+  .nav4 { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3); max-width: 760px; }
+  @media (min-width: 760px) { .nav4 { grid-template-columns: repeat(4, 1fr); } }
+  .nav4 li { display: grid; gap: var(--s-1); padding: var(--s-5); border-radius: var(--radius-m); background: var(--c-surface); }
+  .nav4 span { font-size: var(--fs-small); color: var(--c-ink-2); }
+  .pair { display: grid; gap: var(--s-7); align-items: start; }
+  @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  .phones figure { margin: 0; }
+  .phones :global(img) { width: 100%; border-radius: 24px; border: 5px solid var(--c-ink); box-shadow: 0 30px 60px -30px rgb(18 18 18 / 0.35); }
+  .phones figcaption { margin-top: var(--s-2); font-size: var(--fs-small); color: var(--c-ink-3); text-align: center; }
+  .phones figure:nth-child(2) { margin-top: var(--s-8); }
+</style>

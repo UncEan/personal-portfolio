@@ -1,0 +1,18 @@
+---
+interface Props { id: string; label: string; title: string }
+const { id, label, title } = Astro.props;
+---
+<section class="chapter" id={id} aria-labelledby={`${id}-title`} data-chapter>
+  <p class="label" data-reveal>{label}</p>
+  <h2 class="chapter__title" id={`${id}-title`} data-reveal>{title}</h2>
+  <div class="chapter__body"><slot /></div>
+</section>
+<style>
+  .chapter { padding-top: var(--section-gap); scroll-margin-top: 64px; }
+  .chapter__title { margin-top: var(--s-3); font-size: var(--fs-h2); max-width: 22ch; }
+  .chapter__body { margin-top: var(--s-6); }
+  .chapter__body :global(.decisions) { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: grid; gap: var(--s-6); counter-reset: d; max-width: var(--measure); }
+  .chapter__body :global(.decisions li) { counter-increment: d; display: grid; grid-template-columns: 3rem 1fr; gap: var(--s-2); color: var(--c-ink-2); }
+  .chapter__body :global(.decisions li::before) { content: counter(d, decimal-leading-zero); font-weight: 700; color: var(--c-ink); font-size: var(--fs-small); padding-top: 0.2em; }
+  .chapter__body :global(.decisions strong) { display: block; color: var(--c-ink); font-size: 1.125rem; margin-bottom: var(--s-1); }
+</style>

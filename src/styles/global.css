@@ -1,0 +1,77 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, picture, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-weight: 700; letter-spacing: var(--tr-heading); line-height: var(--lh-snug); text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+
+/* The "//" section label carried over from the current site */
+.label {
+  display: inline-flex; gap: 0.5em; align-items: baseline;
+  font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.02em;
+  color: var(--c-ink-3); font-style: italic;
+}
+.label::before { content: '//'; color: var(--c-ink); font-style: normal; }
+
+/* Lime highlight used on key words */
+.hl {
+  background: linear-gradient(transparent 58%, var(--c-accent) 58%, var(--c-accent) 92%, transparent 92%);
+  padding-inline: 0.05em;
+}
+
+.skip-link {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100;
+  background: var(--c-ink); color: var(--c-bg); padding: var(--s-2) var(--s-4); border-radius: var(--radius-s);
+}
+.skip-link:focus { top: var(--s-4); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Entrance reveal (progressively enhanced; content is visible without JS) */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  min-height: 48px; padding: 0 var(--s-5); border-radius: 999px;
+  font: inherit; font-size: var(--fs-small); font-weight: 700; text-decoration: none;
+  border: 1.5px solid currentColor; color: inherit; background: transparent;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn--primary { background: var(--c-accent-fill); color: var(--c-accent-ink); border-color: var(--c-accent-fill); }
+
+/* Section rhythm */
+.section { margin-top: var(--section-gap); }
+.section__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+.section__title { font-size: var(--fs-h2); max-width: 20ch; }
+.lead { font-size: var(--fs-lead); color: var(--c-ink-2); max-width: 52ch; }
+.prose { max-width: var(--measure); color: var(--c-ink-2); }
+.prose > * + * { margin-top: var(--s-4); }
+.prose strong { color: var(--c-ink); }

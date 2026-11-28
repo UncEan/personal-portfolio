@@ -1,0 +1,68 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Chapter from '../../components/Chapter.astro';
+import Figure from '../../components/Figure.astro';
+import Takeaways from '../../components/Takeaways.astro';
+import architecture from '../../assets/work/design-system/architecture.png';
+import tokens from '../../assets/work/design-system/tokens.png';
+import components from '../../assets/work/design-system/components.png';
+import bimbComponents from '../../assets/work/design-system/bimb-components.png';
+import workflow from '../../assets/work/design-system/workflow.png';
+
+const chapters = [
+  { id: 'context', label: 'Context' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'decisions', label: 'Key decisions' },
+  { id: 'system', label: 'The system' },
+  { id: 'governance', label: 'Keeping it alive' },
+  { id: 'takeaways', label: 'Takeaways' },
+];
+---
+<CaseLayout slug="bimb-design-system" chapters={chapters} description="How the BIMB 2.0 Design System gives Bank Islam one language across mobile and web, from tokens to components to governance.">
+  <Chapter id="context" label="Context" title="Many squads, one bank, no shared language.">
+    <div class="prose" data-reveal>
+      <p>Bank Islam’s digital products were growing across mobile and web, built by different squads. BIMB 2.0 needed a single source of truth that designers and developers could both build from.</p>
+      <p><strong>The challenge:</strong> how do you create a consistent, scalable design language for a complex banking platform, without starting from nothing or losing the brand?</p>
+    </div>
+  </Chapter>
+
+  <Chapter id="approach" label="Approach" title="Build on a proven foundation, then make it ours.">
+    <div class="prose" data-reveal>
+      <p>Rather than invent a system from scratch, the team built on Material Design 3 Expressive and adapted it to Bank Islam. The work ran in a fixed order: tokens, then components, then patterns, then screens.</p>
+    </div>
+    <Figure src={architecture} alt="Diagram: design tokens for colour, typography, spacing and shape feed components, which feed BIMB products" caption="Everything starts at the token layer and flows up into products." maxWidth={820} />
+  </Chapter>
+
+  <Chapter id="decisions" label="Key decisions" title="Small rules that keep a big system honest.">
+    <ol class="decisions" data-reveal>
+      <li><div><strong>Brand mapped onto a proven foundation.</strong>BIMB Red becomes Material’s Primary and Violet its Secondary, so every component inherits the brand without being redrawn.</div></li>
+      <li><div><strong>Raw colours and meaning kept apart.</strong>50 to 900 colour scales sit underneath semantic tokens for Light and Dark, so a theme switch changes the meaning layer, not every component.</div></li>
+      <li><div><strong>Numbers get their own typeface.</strong>Roboto for interface text, Roboto Mono for balances and amounts, so figures line up and read clearly.</div></li>
+      <li><div><strong>Accessibility checked at the token level.</strong>Colour pairs are audited against WCAG 2.2 AA before they reach a component.</div></li>
+    </ol>
+    <Figure src={tokens} alt="BIMB Red and Violet colour scales from 50 to 900, the Roboto and Roboto Mono font families, and the type scale" caption="Colour scales, font families and the type scale." />
+  </Chapter>
+
+  <Chapter id="system" label="The system" title="Generic where it can be. Bank-specific where it must be.">
+    <div class="prose" data-reveal>
+      <p>Generic components follow Material’s full state model: enabled, hovered, focused, pressed and disabled. Alongside them sit components only a bank needs, such as balance cards, quick actions, a secure-login module and a custom keyboard. These are treated as first-class parts of the system, not one-off designs.</p>
+    </div>
+    <Figure src={components} alt="Component gallery showing buttons, a text field, tabs, a chip and a list item" caption="Core components, adapted with BIMB tokens." />
+    <Figure src={bimbComponents} alt="Two phones showing a BIMB home screen in light and dark themes, built from the system’s bank-specific components" caption="Bank-specific components in light and dark." />
+  </Chapter>
+
+  <Chapter id="governance" label="Keeping it alive" title="A system only works if people trust it.">
+    <div class="prose" data-reveal>
+      <p>BIMB 2.0 comes with a way of working: how to propose a component, when a product component is promoted into the library, naming rules, and a versioned changelog. The file itself teaches the order to build in.</p>
+    </div>
+    <Figure src={workflow} alt="Four steps: tokens, components, patterns, screens" caption="Tokens, components, patterns, screens." maxWidth={820} />
+  </Chapter>
+
+  <Chapter id="takeaways" label="Takeaways" title="What this project taught me.">
+    <Takeaways items={[
+      'A design system is infrastructure. The best measure of it is how rarely people need to think about it.',
+      'Building on an established foundation let the team spend its effort on what is unique to the bank.',
+      'Governance is a design problem too: the rules for changing the system matter as much as the components.',
+    ]} />
+  </Chapter>
+</CaseLayout>

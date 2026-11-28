@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { projects } from '../../data/projects';
+---
+<BaseLayout title="Work" description="Case studies by Sufian Sobri: a bank-wide design system, an online foreign currency order, and a rethink of a mobile banking app.">
+  <Hero label="Work">
+    <Fragment slot="title">Three problems, <span class="hl">up close</span>.</Fragment>
+    <p>Each case study follows one question from the first look to the final screens. Pick wherever you want to start.</p>
+  </Hero>
+  <section class="container list" aria-label="Case studies">
+    {projects.map((p, i) => (<ProjectCard project={p} index={i} size="large" headingLevel="h2" />))}
+  </section>
+  <ContactCTA />
+</BaseLayout>
+<style>
+  .list { display: grid; gap: var(--section-gap); }
+</style>

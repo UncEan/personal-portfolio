@@ -1,0 +1,26 @@
+---
+// Contact details: email confirmed from current site; LinkedIn pending from Sufian.
+const email = 'sufianbinsobri@gmail.com';
+const linkedin: string | null = null; // TODO: Sufian to provide
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="footer__line">Designed and built by Sufian Sobri, {year}.</p>
+    <ul class="footer__links">
+      <li><a href={`mailto:${email}`}>Email</a></li>
+      {linkedin && <li><a href={linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>}
+      <li><a href="/work">Work</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--c-line); padding-block: var(--s-6); margin-top: var(--section-gap); }
+  .footer__inner { display: flex; flex-wrap: wrap; gap: var(--s-4); justify-content: space-between; align-items: center; }
+  .footer__line { font-size: var(--fs-small); color: var(--c-ink-3); }
+  .footer__links { display: flex; gap: var(--s-5); list-style: none; margin: 0; padding: 0; font-size: var(--fs-small); font-weight: 600; }
+  .footer__links a { text-decoration: none; }
+  .footer__links a:hover { text-decoration: underline; text-decoration-color: var(--c-accent-fill); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+</style>

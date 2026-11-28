@@ -1,0 +1,16 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ul class="takeaways">
+  {items.map((t, i) => (
+    <li data-reveal><span class="takeaways__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{t}</p></li>
+  ))}
+</ul>
+<style>
+  .takeaways { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  @media (min-width: 760px) { .takeaways { grid-template-columns: repeat(3, 1fr); } }
+  .takeaways li { padding: var(--s-6); border-radius: var(--radius-m); background: var(--c-surface); display: grid; gap: var(--s-4); align-content: start; }
+  .takeaways__n { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--c-accent-fill); font-size: var(--fs-label); font-weight: 700; }
+  .takeaways p { font-weight: 600; line-height: 1.45; }
+</style>
