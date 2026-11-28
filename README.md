@@ -1,4 +1,4 @@
-# personal-portfolio
+# sufian-sobri
 
 Sufian Sobri's portfolio site, built with [Astro](https://astro.build).
 
