@@ -1,0 +1,22 @@
+---
+import { getNext } from '../data/projects';
+interface Props { slug: string }
+const next = getNext(Astro.props.slug);
+---
+<nav class="next container" aria-label="Next project">
+  <a href={`/work/${next.slug}`} class="next__link">
+    <span class="label">Next project</span>
+    <span class="next__title">{next.shortTitle}</span>
+    <span class="next__teaser">{next.teaser}</span>
+    <span class="next__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+<style>
+  .next { margin-top: var(--section-gap); }
+  .next__link { position: relative; display: grid; gap: var(--s-3); padding-block: var(--s-8); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); text-decoration: none; }
+  .next__title { font-size: var(--fs-display); font-weight: 700; letter-spacing: var(--tr-display); line-height: var(--lh-tight); padding-right: 1.2em; }
+  .next__teaser { color: var(--c-ink-2); max-width: 48ch; }
+  .next__arrow { position: absolute; right: 0; top: 50%; translate: 0 -50%; font-size: var(--fs-h2); transition: transform var(--dur-med) var(--ease-out); }
+  .next__link:hover .next__arrow { transform: translateX(8px); }
+  .next__link:hover .next__title { text-decoration: underline; text-decoration-color: var(--c-accent-fill); text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+</style>

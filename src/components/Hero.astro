@@ -1,0 +1,19 @@
+---
+interface Props { label?: string }
+const { label } = Astro.props;
+---
+<section class="hero container">
+  {label && <p class="label" data-reveal>{label}</p>}
+  <h1 class="hero__title" data-reveal><slot name="title" /></h1>
+  <div class="hero__lead" data-reveal><slot /></div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(4rem, 2rem + 10vw, 10rem) var(--section-gap); }
+  .hero__title {
+    margin-top: var(--s-5);
+    font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--tr-display);
+    max-width: 14ch;
+  }
+  .hero__lead { margin-top: var(--s-6); max-width: 44ch; font-size: var(--fs-lead); color: var(--c-ink-2); }
+</style>

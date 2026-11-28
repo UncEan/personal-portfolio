@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+
+// Dates intentionally omitted until Sufian confirms them.
+const path = [
+  { kind: 'Study', where: 'Diploma in Programming', org: 'Politeknik Sultan Mizan Zainal Abidin', what: 'Learned to build things before I designed them.' },
+  { kind: 'Study', where: 'Bachelor’s degree in Computer Art (Game Development)', org: 'UPSI', what: 'Game design, and my final-year game, Kleptocrap.' },
+  { kind: 'Work', where: 'Graphic Designer', org: 'Miresco Integrated', what: 'Packaging and marketing.' },
+  { kind: 'Work', where: 'Creative Designer', org: 'Future Commerce (AVANA)', what: 'Branding, social, video and photography.' },
+  { kind: 'Work', where: 'UI/UX Designer', org: 'HeyAlfie', what: 'Web dashboards, mobile and fintech tools.' },
+  { kind: 'Work', where: 'UI Designer', org: 'Streamline Studios', what: 'In-game UI, menus and HUDs.' },
+  { kind: 'Work', where: 'UI/UX Designer', org: 'Air Liquide, via Nityo Infotech', what: 'Industrial monitoring dashboards.' },
+  { kind: 'Now', where: 'Senior Product Designer', org: 'Bank Islam', what: 'Digital banking products and the BIMB 2.0 design system.' },
+];
+const principles = [
+  'Good experiences should feel effortless.',
+  'Show people where they are and what comes next.',
+  'Every action deserves a response.',
+  'Design the unhappy path as carefully as the happy one.',
+  'Systems free teams to focus on what matters.',
+];
+const tools = ['Figma', 'Illustrator', 'Photoshop', 'After Effects', 'Jira'];
+---
+<BaseLayout title="About" description="Sufian Sobri studied programming and game design, designed game interfaces and brands, and now designs digital banking products at Bank Islam.">
+  <Hero label="About">
+    <Fragment slot="title">I design the way I used to play: <span class="hl">curious</span>.</Fragment>
+    <p>A little obsessive, and always asking what happens next.</p>
+  </Hero>
+
+  <section class="container" aria-label="My story">
+    <div class="prose story" data-reveal>
+      <p>I studied programming, then game design. My first design work was game interfaces, branding and packaging. Somewhere along the way I realised the questions I loved in games apply just as much to a banking app: why does this feel good, why do people keep going, and where do they get stuck? That’s the work I do now.</p>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="path-title">
+    <div class="section__head" data-reveal>
+      <p class="label">The path so far</p>
+      <h2 id="path-title" class="section__title">From code, to games, to banking.</h2>
+    </div>
+    <ol class="path">
+      {path.map((s) => (
+        <li class:list={['path__step', { 'is-now': s.kind === 'Now' }]} data-reveal>
+          <span class="path__dot" aria-hidden="true"></span>
+          <p class="path__kind">{s.kind}</p>
+          <h3>{s.where}<span>, {s.org}</span></h3>
+          <p class="path__what">{s.what}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section container split" aria-labelledby="beliefs-title">
+    <div data-reveal>
+      <p class="label">What I believe</p>
+      <h2 id="beliefs-title" class="section__title">Five rules I keep coming back to.</h2>
+    </div>
+    <ol class="beliefs">
+      {principles.map((p, i) => (<li data-reveal><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{p}</li>))}
+    </ol>
+  </section>
+
+  <section class="section container split" aria-labelledby="tools-title">
+    <div data-reveal>
+      <p class="label">Tools</p>
+      <h2 id="tools-title" class="section__title">What’s usually open on my screen.</h2>
+    </div>
+    <ul class="tools" data-reveal>
+      {tools.map((t) => <li>{t}</li>)}
+    </ul>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .story { font-size: var(--fs-lead); }
+  .path { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: var(--s-6); max-width: 820px; }
+  .path::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--c-line); }
+  .path__step { position: relative; padding-left: var(--s-8); display: grid; gap: var(--s-1); }
+  .path__dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--c-bg); border: 2px solid var(--c-ink); }
+  .is-now .path__dot { background: var(--c-accent-fill); box-shadow: 0 0 0 6px rgb(140 255 46 / 0.3); }
+  .path__kind { font-size: var(--fs-label); font-weight: 700; color: var(--c-ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .path h3 { font-size: var(--fs-lead); }
+  .path h3 span { font-weight: 500; color: var(--c-ink-2); }
+  .path__what { color: var(--c-ink-2); }
+  .split { display: grid; gap: var(--s-7); }
+  @media (min-width: 900px) { .split { grid-template-columns: 5fr 6fr; align-items: start; } }
+  .split .section__title { margin-top: var(--s-4); }
+  .beliefs { list-style: none; margin: 0; padding: 0; }
+  .beliefs li { display: grid; grid-template-columns: 3rem 1fr; padding-block: var(--s-5); border-top: 1px solid var(--c-line); font-size: var(--fs-lead); font-weight: 600; }
+  .beliefs li:last-child { border-bottom: 1px solid var(--c-line); }
+  .beliefs span { font-size: var(--fs-label); color: var(--c-ink-3); padding-top: 0.3em; }
+  .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .tools li { padding: var(--s-2) var(--s-4); border-radius: 999px; background: var(--c-surface); font-weight: 600; }
+</style>

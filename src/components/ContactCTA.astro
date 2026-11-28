@@ -1,0 +1,30 @@
+---
+import { contact } from '../data/projects';
+interface Props { heading?: string; line?: string }
+const {
+  heading = 'Let’s make something people enjoy using.',
+  line = 'I’m open to product design roles and selected projects. The quickest way to reach me is email.',
+} = Astro.props;
+---
+<section class="cta container" aria-labelledby="cta-title" data-reveal>
+  <p class="label">Say hello</p>
+  <h2 id="cta-title" class="cta__title">{heading}</h2>
+  <p class="cta__line">{line}</p>
+  <div class="cta__actions">
+    <a class="btn btn--primary" href={`mailto:${contact.email}`}>Email me</a>
+    {contact.linkedin && <a class="btn" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn</a>}
+  </div>
+  <p class="cta__email"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+</section>
+
+<style>
+  .cta { margin-top: var(--section-gap); padding: clamp(2rem, 1rem + 5vw, 5rem); background: var(--c-ink); color: var(--c-bg); border-radius: var(--radius-l); }
+  .cta .label { color: rgb(255 255 255 / 0.6); }
+  .cta .label::before { color: var(--c-accent); }
+  .cta__title { margin-top: var(--s-4); font-size: var(--fs-h2); max-width: 18ch; }
+  .cta__line { margin-top: var(--s-4); max-width: 48ch; color: rgb(255 255 255 / 0.78); font-size: var(--fs-lead); }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .cta__email { margin-top: var(--s-4); font-size: var(--fs-small); color: rgb(255 255 255 / 0.6); }
+  .cta__email a { text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 4px; }
+  .cta :focus-visible { outline-color: var(--c-accent); }
+</style>

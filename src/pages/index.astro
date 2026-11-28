@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { projects } from '../data/projects';
+
+const skills = [
+  ['Product design', 'End-to-end journeys, from the first sketch to the handoff file.'],
+  ['Design systems', 'Tokens, components and the rules that keep teams consistent.'],
+  ['Research and testing', 'Talking to people early, and letting what they do change the design.'],
+  ['Interaction and prototyping', 'The small moments of feedback that make an interface feel alive.'],
+];
+---
+<BaseLayout description="Sufian Sobri is a product designer in digital banking who brings a game designer’s eye for motivation and feedback to products people rely on every day.">
+  <Hero label="UX meets XP">
+    <Fragment slot="title">Making complex things feel <span class="hl">simple</span>.</Fragment>
+    <p>I’m Sufian, a product designer in digital banking. I bring a game designer’s eye for motivation and feedback to products people rely on every day.</p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href="#work">See my work</a>
+      <a class="btn" href="/about">About me</a>
+    </div>
+  </Hero>
+
+  <section class="container intro" aria-labelledby="intro-title">
+    <p class="label" data-reveal>Hello</p>
+    <h2 id="intro-title" class="visually-hidden">Introduction</h2>
+    <p class="intro__text" data-reveal>I started out designing game interfaces and visual identities. Today I design digital banking products at Bank Islam. The thread running through all of it: I care about how things work, how they feel, and how easily people can make sense of them.</p>
+  </section>
+
+  <section id="work" class="section container" aria-labelledby="work-title">
+    <div class="section__head" data-reveal>
+      <p class="label">Selected work</p>
+      <h2 id="work-title" class="section__title">A closer look at the things I’ve worked on.</h2>
+    </div>
+    <div class="work-grid">
+      {projects.map((p, i) => (
+        <ProjectCard project={p} index={i} size={i === 0 ? 'large' : 'medium'} headingLevel="h3" />
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="do-title">
+    <div class="section__head" data-reveal>
+      <p class="label">What I do</p>
+      <h2 id="do-title" class="section__title">Four things I spend my days on.</h2>
+    </div>
+    <ol class="skills">
+      {skills.map(([t, d], i) => (
+        <li data-reveal><span class="skills__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section container think" aria-labelledby="think-title">
+    <div data-reveal>
+      <p class="label">How I think</p>
+      <h2 id="think-title" class="section__title">Good experiences should feel <span class="hl">effortless</span>.</h2>
+    </div>
+    <div class="think__body" data-reveal>
+      <p class="lead">Game design taught me to think about motivation, feedback and progression. In banking that doesn’t mean badges. It means showing people where they are in a task, answering their question before they ask it, and making every action feel acknowledged.</p>
+      <ul class="think__pillars" aria-label="Game design ideas I bring to products">
+        <li><strong>Progression</strong><span>Where am I, and what comes next?</span></li>
+        <li><strong>Feedback</strong><span>Every action gets a response.</span></li>
+        <li><strong>Low effort</strong><span>One question at a time.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+  .intro { padding-top: var(--s-4); }
+  .intro__text { margin-top: var(--s-4); font-size: var(--fs-h3); line-height: var(--lh-snug); font-weight: 600; letter-spacing: var(--tr-heading); max-width: 30ch; }
+  @media (min-width: 900px) { .intro__text { max-width: 36ch; } }
+  .work-grid { display: grid; gap: var(--s-8); }
+  @media (min-width: 900px) {
+    .work-grid { grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
+    .work-grid > :global(:first-child) { grid-column: 1 / -1; }
+  }
+  .skills { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  @media (min-width: 760px) { .skills { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .skills { grid-template-columns: repeat(4, 1fr); } }
+  .skills li { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border: 1px solid var(--c-line); border-radius: var(--radius-m); transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  .skills li:hover { border-color: var(--c-ink); background: var(--c-surface); }
+  .skills__n { font-size: var(--fs-label); font-weight: 700; color: var(--c-ink-3); }
+  .skills h3 { font-size: var(--fs-lead); }
+  .skills p { color: var(--c-ink-2); font-size: var(--fs-small); }
+  .think { display: grid; gap: var(--s-7); }
+  @media (min-width: 900px) { .think { grid-template-columns: 5fr 6fr; align-items: start; } }
+  .think .section__title { margin-top: var(--s-4); }
+  .think__pillars { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  .think__pillars li { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-4); padding-block: var(--s-4); border-top: 1px solid var(--c-line); }
+  .think__pillars span { color: var(--c-ink-2); }
+</style>

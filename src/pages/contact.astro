@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { contact } from '../data/projects';
+---
+<BaseLayout title="Contact" description="Get in touch with Sufian Sobri about product design roles, projects, or anything on this site.">
+  <Hero label="Contact">
+    <Fragment slot="title">Say <span class="hl">hello</span>.</Fragment>
+    <p>Whether it’s a role, a project or a question about something on this site, I’d like to hear from you.</p>
+  </Hero>
+  <section class="container" aria-label="Ways to reach me">
+    <ul class="ways">
+      <li data-reveal>
+        <p class="label">Email</p>
+        <a class="ways__link" href={`mailto:${contact.email}`}>{contact.email}<span aria-hidden="true">→</span></a>
+        <p class="ways__note">The quickest way to reach me.</p>
+      </li>
+      {contact.linkedin && (
+        <li data-reveal>
+          <p class="label">LinkedIn</p>
+          <a class="ways__link" href={contact.linkedin} target="_blank" rel="me noopener">Connect on LinkedIn<span aria-hidden="true">↗</span></a>
+        </li>
+      )}
+      <li data-reveal>
+        <p class="label">Work</p>
+        <a class="ways__link" href="/work">Read the case studies<span aria-hidden="true">→</span></a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  .ways { list-style: none; margin: 0 0 var(--section-gap); padding: 0; display: grid; gap: var(--s-4); }
+  @media (min-width: 900px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+  .ways li { padding: var(--s-7); border-radius: var(--radius-l); background: var(--c-surface); display: grid; gap: var(--s-3); align-content: start; }
+  .ways__link { display: inline-flex; flex-wrap: wrap; gap: var(--s-3); align-items: baseline; font-size: var(--fs-h3); font-weight: 700; letter-spacing: var(--tr-heading); text-decoration: none; overflow-wrap: anywhere; }
+  .ways__link span { transition: transform var(--dur-fast) var(--ease-out); }
+  .ways__link:hover span { transform: translateX(4px); }
+  .ways__link:hover { text-decoration: underline; text-decoration-color: var(--c-accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .ways__note { color: var(--c-ink-2); font-size: var(--fs-small); }
+</style>

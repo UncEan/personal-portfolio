@@ -1,0 +1,83 @@
+---
+import CaseLayout from '../../layouts/CaseLayout.astro';
+import Chapter from '../../components/Chapter.astro';
+import Figure from '../../components/Figure.astro';
+import Takeaways from '../../components/Takeaways.astro';
+import landing from '../../assets/work/currency-exchange/landing-full.png';
+import amount from '../../assets/work/currency-exchange/step-amount.png';
+import outlet from '../../assets/work/currency-exchange/step-outlet.png';
+import review from '../../assets/work/currency-exchange/step-review.png';
+import limit from '../../assets/work/currency-exchange/edge-limit.png';
+
+const chapters = [
+  { id: 'context', label: 'Context' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'decisions', label: 'Key decisions' },
+  { id: 'edges', label: 'Designing for the edges' },
+  { id: 'takeaways', label: 'Takeaways' },
+];
+const steps = [
+  ['Select currency', 'What am I getting, and what will it cost?'],
+  ['Pickup outlet', 'Where and when can I collect it?'],
+  ['Collection details', 'Who is collecting?'],
+  ['Payment', 'Pay securely online.'],
+];
+---
+<CaseLayout slug="buy-foreign-currency" chapters={chapters} description="Designing Bank Islam's online foreign currency ordering: a four-step journey that keeps rates, outlets and rules clear before people pay.">
+  <Chapter id="context" label="Context" title="Several decisions, one order, real money.">
+    <div class="prose" data-reveal>
+      <p>Bank Islam runs currency exchange counters, including at KLIA. This service lets anyone, customer or not, order foreign cash online at the current rate and collect it at a counter of their choice.</p>
+      <p><strong>The challenge:</strong> buying currency means juggling several things at once: which currency, how much, at what rate, where and when to collect, and who is collecting. How do you keep all of that clear enough that people feel confident paying?</p>
+    </div>
+  </Chapter>
+
+  <Chapter id="approach" label="Approach" title="Four steps, each answering one question.">
+    <div class="prose" data-reveal>
+      <p>The starting point was a review of the current journey and of the Noor app. From there, the order was broken into four steps, and each step was given a single job.</p>
+    </div>
+    <ol class="steps" data-reveal>
+      {steps.map(([t, q], i) => (<li><span class="steps__n">{i + 1}</span><strong>{t}</strong><span>{q}</span></li>))}
+    </ol>
+    <Figure src={landing} variant="scroll" alt="Full landing page: hero, three-step explainer, 31 currencies, reasons to order, outlet finder and FAQ" caption="The landing page explains the service in three steps before asking for anything. Scroll inside the frame to see it all." maxWidth={900} />
+  </Chapter>
+
+  <Chapter id="decisions" label="Key decisions" title="Show the numbers early, and never make people start over.">
+    <ol class="decisions" data-reveal>
+      <li><div><strong>The rate is always in view.</strong>While entering an amount, the exchange rate sits beside the calculation, both ways, with a link to live rates.</div></li>
+      <li><div><strong>Rules are said up front.</strong>“Amount will be rounded up to the nearest banknote” and “Minimum RM 500 required” appear under the fields, before anyone hits an error.</div></li>
+    </ol>
+    <Figure src={amount} alt="Step 1: enter the amount in USD, see the ringgit payable and the exchange rate side by side" caption="Step 1. The rate panel stays beside the amount, and the rounding rule is stated before it applies." />
+    <ol class="decisions" start="3" style="counter-reset: d 2" data-reveal>
+      <li><div><strong>Stock shown before choosing.</strong>Each outlet shows its opening hours and whether it has enough of the currency, so people don’t pick a counter that can’t serve them.</div></li>
+      <li><div><strong>Finished steps stay editable.</strong>Completed steps collapse into a summary with a Change link, so fixing one detail never means starting over.</div></li>
+    </ol>
+    <Figure src={outlet} alt="Step 2: pick a date and time, then choose from outlets marked with sufficient or low stock" caption="Step 2. Stock status is visible on every outlet card." />
+    <ol class="decisions" start="5" style="counter-reset: d 4" data-reveal>
+      <li><div><strong>One last look before paying.</strong>A review screen gathers the rate, collector, time and location, with the total set large.</div></li>
+    </ol>
+    <Figure src={review} alt="Review screen summarising the exchange, collector information, collection time and branch, with the total of RM 808.00" caption="The review step. Sample personal details are blurred." maxWidth={900} />
+  </Chapter>
+
+  <Chapter id="edges" label="Designing for the edges" title="The unhappy paths got the same care.">
+    <div class="prose" data-reveal>
+      <p>The journey also covers what happens when things don’t go to plan: no outlets available, more outlets than fit on screen, counters inside the departure area, collection hours, orders above RM 3,000 and above RM 20,000, someone else collecting, amounts that need rounding, and cancelling an order with email verification and a refund status.</p>
+    </div>
+    <Figure src={limit} alt="Collection details form for an order above RM 20,000, where only the account holder can collect" caption="Above RM 20,000, third-party pickup is switched off and the reason is explained in place. Sample details are blurred." maxWidth={900} />
+  </Chapter>
+
+  <Chapter id="takeaways" label="Takeaways" title="What this project taught me.">
+    <Takeaways items={[
+      'In a money flow, confidence comes from seeing the numbers early, not from fewer steps.',
+      'Saying the rules before they bite is kinder than a good error message.',
+      'The unhappy paths deserve the same care as the main one.',
+    ]} />
+  </Chapter>
+</CaseLayout>
+
+<style>
+  .steps { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { display: grid; gap: var(--s-2); padding: var(--s-5); border: 1px solid var(--c-line); border-radius: var(--radius-m); align-content: start; }
+  .steps__n { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c-ink); color: var(--c-bg); font-size: var(--fs-label); font-weight: 700; }
+  .steps span:last-child { color: var(--c-ink-2); font-size: var(--fs-small); }
+</style>

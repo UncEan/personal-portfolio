@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+---
+<BaseLayout title="Page not found" description="This page doesn’t exist.">
+  <Hero label="404">
+    <Fragment slot="title">This path is a <span class="hl">dead end</span>.</Fragment>
+    <p>The page you were looking for isn’t here. Try the work instead.</p>
+    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-6)">
+      <a class="btn btn--primary" href="/work">See my work</a>
+      <a class="btn" href="/">Go home</a>
+    </div>
+  </Hero>
+</BaseLayout>

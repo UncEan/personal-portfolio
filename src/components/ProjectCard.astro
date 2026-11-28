@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+
+interface Props { project: Project; index: number; size?: 'large' | 'medium'; headingLevel?: 'h2' | 'h3' }
+const { project, index, size = 'medium', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const num = String(index + 1).padStart(2, '0');
+---
+<article class:list={['card', `card--${size}`]} data-reveal>
+  <a class="card__link" href={`/work/${project.slug}`}>
+    <div class="card__media">
+      <Image src={project.cover} alt={project.coverAlt} widths={[640, 960, 1280]} sizes="(min-width: 900px) 60vw, 100vw" loading={index === 0 ? 'eager' : 'lazy'} />
+    </div>
+    <div class="card__body">
+      <p class="card__meta"><span>{num}</span><span>{project.category}</span></p>
+      <H class="card__title">{project.shortTitle}</H>
+      <p class="card__teaser">{project.teaser}</p>
+      <span class="card__cta" aria-hidden="true">Read the case study <span class="card__arrow">→</span></span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card__link { display: grid; gap: var(--s-5); text-decoration: none; color: inherit; border-radius: var(--radius-l); }
+  .card__media {
+    overflow: hidden; border-radius: var(--radius-l); background: var(--c-surface);
+    aspect-ratio: 16 / 10; border: 1px solid var(--c-line);
+  }
+  .card__media :global(img) {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .card__link:hover .card__media :global(img), .card__link:focus-visible .card__media :global(img) { transform: scale(1.025); }
+  .card__meta { display: flex; gap: var(--s-4); font-size: var(--fs-label); font-weight: 600; color: var(--c-ink-3); letter-spacing: 0.02em; }
+  .card__meta span:first-child { color: var(--c-ink); }
+  .card__title { margin-top: var(--s-2); font-size: var(--fs-h3); }
+  .card__teaser { margin-top: var(--s-2); color: var(--c-ink-2); max-width: 46ch; }
+  .card__cta { display: inline-flex; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-small); font-weight: 700; }
+  .card__cta { background: linear-gradient(var(--c-accent-fill), var(--c-accent-fill)) no-repeat 0 100% / 0 3px; transition: background-size var(--dur-med) var(--ease-out); }
+  .card__link:hover .card__cta, .card__link:focus-visible .card__cta { background-size: 100% 3px; }
+  .card__arrow { transition: transform var(--dur-med) var(--ease-out); }
+  .card__link:hover .card__arrow { transform: translateX(4px); }
+
+  @media (min-width: 900px) {
+    .card--large .card__link { grid-template-columns: 7fr 5fr; align-items: center; gap: var(--s-8); }
+    .card--large .card__title { font-size: var(--fs-h2); }
+  }
+</style>
